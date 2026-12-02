@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+
+{% block title %}
+About | AI Document Chatbot
+{% endblock %}
+
+{% block content %}
+
+<section class="about-section">
+    <div class="container">
+        <div class="about-header">
+            <span class="badge">
+                🧀 Tom &amp; Jerry Edition · About the Project
+            </span>
+            <h1>
+                AI Document Chatbot
+            </h1>
+            <p>
+                Turn static documents into interactive, AI-grounded conversations.
+            </p>
+        </div>
+
+        <div class="about-stack">
+            <!-- Project Overview -->
+            <div class="about-card">
+                <h2>Project Overview</h2>
+                <p>
+                    AI Document Chatbot is a Django web application that enables users to upload
+                    documents—including PDFs, Word files, structured data, and source code—extract
+                    their readable text locally, and ask natural-language questions powered by the
+                    Google Gemini API.
+                </p>
+            </div>
+
+            <!-- Our Mission -->
+            <div class="about-card">
+                <h2>Our Mission</h2>
+                <p>
+                    Our mission is to make complex, lengthy, or technical documents effortless to
+                    explore and understand. By grounding every AI response strictly in the uploaded
+                    document's content, the assistant delivers clear, trustworthy answers without
+                    inventing unsupported details.
+                </p>
+            </div>
+
+            <!-- Key Features -->
+            <div class="about-card">
+                <h2>Key Features</h2>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <h3>Multi-Format Upload</h3>
+                        <p>
+                            Supports 18 file types including PDF, DOCX, TXT, MD, CSV, JSON, YAML,
+                            SQL, and web/source code files up to 10 MB.
+                        </p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>Local Text Extraction</h3>
+                        <p>
+                            Extracts clean text using PyMuPDF for PDFs, python-docx for Word
+                            paragraphs and tables, and multi-encoding text readers.
+                        </p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>Document-Grounded AI</h3>
+                        <p>
+                            Prompts the Gemini model to answer strictly from the uploaded content
+                            and clearly state when information is unavailable.
+                        </p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>Persistent Chat History</h3>
+                        <p>
+                            Stores multi-turn questions and AI answers per document in the database
+                            so conversations stay available across reloads.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project Information -->
+            <div class="about-card">
+                <h2>Project Information</h2>
+                <p class="section-subtitle">
+                    Everything you need to know about the project.
+                </p>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Application</span>
+                        <span class="info-value">AI Document Chatbot</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Framework</span>
+                        <span class="info-value">Django 6.1 (Python)</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">AI Integration</span>
+                        <span class="info-value">Google Gemini API (google-genai)</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Document Parsers</span>
+                        <span class="info-value">PyMuPDF, python-docx, CSV, JSON</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Database</span>
+                        <span class="info-value">SQLite</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Max Upload Size</span>
+                        <span class="info-value">10 MB (18 supported formats)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Meet the Developer -->
+            <div class="about-card developer-card">
+                <h2>Meet the Developer</h2>
+                <div class="developer-header">
+                    <div class="developer-avatar" aria-hidden="true">
+                        EC
+                    </div>
+                    <div>
+                        <h3 class="developer-name">Epuri Charan Teja</h3>
+                        <p class="developer-role">Aspiring Full Stack Developer</p>
+                    </div>
+                </div>
+
+                <p class="developer-bio">
+                    Passionate about building clean, practical full-stack web applications and
+                    integrating modern AI workflows using Python, Django, and React.
+                </p>
+
+                <div class="skills-block">
+                    <h3>Core Skills</h3>
+                    <div class="skills-list">
+                        <span class="skill-pill">Python</span>
+                        <span class="skill-pill">Django</span>
+                        <span class="skill-pill">React</span>
+                        <span class="skill-pill">JavaScript</span>
+                        <span class="skill-pill">HTML5</span>
+                        <span class="skill-pill">CSS3</span>
+                        <span class="skill-pill">SQL &amp; SQLite</span>
+                        <span class="skill-pill">REST &amp; AI APIs</span>
+                        <span class="skill-pill">Git &amp; GitHub</span>
+                    </div>
+                </div>
+
+                <div class="developer-actions">
+                    <a
+                        href="https://portfolio-site-django.onrender.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="primary-btn"
+                    >
+                        View Portfolio
+                    </a>
+                    <a
+                        href="https://github.com/charanepuri"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="secondary-btn"
+                    >
+                        GitHub
+                    </a>
+                    <a
+                        href="https://www.linkedin.com/in/charan-teja-972aa9231"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="secondary-btn"
+                    >
+                        LinkedIn
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

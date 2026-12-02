@@ -1,0 +1,150 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AI Document Chatbot{% endblock %}</title>
+    <link rel="icon" type="image/png" href="{% static 'images/AI Document Chatbot.png' %}">
+    <link rel="shortcut icon" type="image/png" href="{% static 'images/AI Document Chatbot.png' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=7">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="container navbar-content">
+            <a href="{% url 'home' %}" class="brand">
+                <span class="brand-mascot" aria-hidden="true">🐱🐭</span>
+                <span>AI Document Chatbot</span>
+            </a>
+            <nav class="nav-links" aria-label="Primary Navigation">
+                <a
+                    href="{% url 'home' %}"
+                    class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}"
+                >
+                    Home
+                </a>
+                <a
+                    href="{% url 'about' %}"
+                    class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}"
+                >
+                    About
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand-col">
+                    <a href="{% url 'home' %}" class="footer-brand">
+                        <img
+                            src="{% static 'images/AI Document Chatbot.png' %}"
+                            alt="AI Document Chatbot icon"
+                            class="footer-logo"
+                        >
+                        <span>AI Document Chatbot</span>
+                    </a>
+                    <p class="footer-tagline">
+                        Upload your documents and ask questions to get accurate, AI-grounded answers in seconds.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Project</h3>
+                    <ul>
+                        <li>
+                            <a
+                                href="https://github.com/charanepuri/ai-document-chatbot"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                GitHub Repository
+                            </a>
+                        </li>
+                        <li>
+                            <a
+                                href="https://github.com/charanepuri/ai-document-chatbot#readme"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                Documentation
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Connect &amp; Follow</h3>
+                    <ul>
+                        <li>
+                            <a
+                                href="https://github.com/charanepuri"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                GitHub
+                            </a>
+                        </li>
+                        <li>
+                            <a
+                                href="https://www.linkedin.com/in/charan-teja-972aa9231"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                LinkedIn
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Explore Portfolios</h3>
+                    <ul>
+                        <li>
+                            <a
+                                href="https://portfolio-site-django.onrender.com"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                Django
+                            </a>
+                        </li>
+                        <li>
+                            <a
+                                href="https://charan-react-portfolio.vercel.app"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                React
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; {% now "Y" %} Built by Epuri Charan Teja</p>
+                <p>Developed using Django, Python, PyMuPDF, python-docx &amp; Google Gemini API</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/app.js' %}?v=2"></script>
+
+</body>
+</html>

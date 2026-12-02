@@ -1,0 +1,443 @@
+{% extends "base.html" %}
+
+{% block title %}
+AI Document Chatbot
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="container">
+
+        <div class="hero-content">
+
+            <span class="badge">
+                🧀 Tom &amp; Jerry Edition · AI Document Assistant
+            </span>
+
+            <h1>
+                Chat With Your Documents
+            </h1>
+
+            <p>
+                Upload a document and ask questions
+                about its content using AI.
+            </p>
+
+            {% if documents %}
+
+            <!-- Document Library Switcher -->
+            <div class="doc-library" aria-label="Uploaded Documents">
+                <div class="doc-library-header">
+                    <span class="doc-library-title">Your Documents</span>
+                    <a
+                        href="{% url 'home' %}?new=1"
+                        class="doc-new-link {% if not document %}active{% endif %}"
+                    >
+                        + New Upload
+                    </a>
+                </div>
+                <div class="doc-pills">
+                    {% for doc in documents %}
+                        <a
+                            href="{% url 'home' %}?doc={{ doc.id }}"
+                            class="doc-pill {% if document and document.id == doc.id %}active{% endif %}"
+                            title="{{ doc.title|default:'Untitled Document' }}"
+                        >
+                            <span class="doc-pill-ext">{{ doc.file_extension|default:"DOC" }}</span>
+                            <span class="doc-pill-title">{{ doc.title|default:"Untitled Document"|truncatechars:26 }}</span>
+                            {% if doc.message_count %}
+                                <span class="doc-pill-count">{{ doc.message_count }}</span>
+                            {% endif %}
+                        </a>
+                    {% endfor %}
+                </div>
+            </div>
+
+            {% endif %}
+
+            {% if not document %}
+
+            <!-- Upload Section -->
+
+            <div class="upload-card">
+
+                <div class="upload-icon">
+                    🧀
+                </div>
+
+                <h2>
+                    Upload Your Document
+                </h2>
+
+                <p>
+                    Upload a supported document to begin.
+                </p>
+
+                {% if removed %}
+
+                    <div class="success-message">
+                        ✓ Document removed successfully
+                    </div>
+
+                {% endif %}
+
+                {% if error %}
+
+                    <div class="form-error">
+                        {{ error }}
+                    </div>
+
+                {% endif %}
+
+                <form
+                    method="POST"
+                    action="{% url 'upload_document' %}"
+                    enctype="multipart/form-data"
+                    data-loading-form
+                >
+
+                    {% csrf_token %}
+
+                    <div class="file-input-wrapper">
+                        {{ form.file }}
+                    </div>
+
+                    {% if form.file.errors %}
+
+                        <div class="form-error">
+                            {{ form.file.errors }}
+                        </div>
+
+                    {% endif %}
+
+                    <button
+                        type="submit"
+                        class="primary-btn"
+                        data-loading-text="Uploading & Processing..."
+                    >
+                        Upload & Process
+                    </button>
+
+                </form>
+
+                <small>
+                    Maximum file size: 10 MB
+                </small>
+
+            </div>
+
+
+            {% else %}
+
+            <!-- Document Section -->
+
+            <div class="document-card">
+
+                {% if success %}
+
+                    <div class="success-message">
+                        ✓ Document uploaded and processed
+                        successfully
+                    </div>
+
+                {% endif %}
+
+                {% if cleared %}
+
+                    <div class="success-message">
+                        ✓ Chat history cleared
+                    </div>
+
+                {% endif %}
+
+                <div class="document-card-header">
+                    <div class="document-info">
+
+                        <div class="document-icon">
+                            📄
+                        </div>
+
+                        <div>
+
+                            <h2>
+                                {{ document.title|default:"Uploaded Document" }}
+                            </h2>
+
+                            <p>
+                                {{ document.file_extension }}
+                                document
+                            </p>
+
+                            <div class="doc-badges-row">
+                                {% if document.processed %}
+                                    <span class="processed-badge">
+                                        ✓ Ready for AI
+                                    </span>
+                                {% endif %}
+                                {% if doc_stats %}
+                                    <span class="stat-pill">{{ doc_stats.word_count }} words</span>
+                                    <span class="stat-pill">{{ doc_stats.line_count }} lines</span>
+                                    <span class="stat-pill">~{{ doc_stats.reading_minutes }} min read</span>
+                                {% endif %}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="document-actions">
+                        <button
+                            type="button"
+                            class="secondary-btn preview-toggle-btn"
+                            id="toggle-preview-btn"
+                            aria-expanded="false"
+                            aria-controls="extracted-preview"
+                        >
+                            Preview Text
+                        </button>
+
+                        <form
+                            method="POST"
+                            action="{% url 'delete_document' document.id %}"
+                            class="delete-document-form"
+                        >
+                            {% csrf_token %}
+                            <button
+                                type="submit"
+                                class="danger-btn"
+                            >
+                                Remove Document
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div
+                    id="extracted-preview"
+                    class="extracted-preview"
+                    hidden
+                >
+                    <div class="extracted-preview-header">
+                        <span>Extracted Document Content</span>
+                        {% if doc_stats %}
+                            <small>{{ doc_stats.char_count }} characters</small>
+                        {% endif %}
+                    </div>
+                    <pre class="extracted-preview-body">{{ document.extracted_text }}</pre>
+                </div>
+
+            </div>
+
+
+            <!-- Query Section -->
+
+            <div class="query-card">
+
+                <div class="query-header">
+
+                    <span class="ai-icon">
+                        🐭
+                    </span>
+
+                    <div>
+
+                        <h2>
+                            Ask About Your Document
+                        </h2>
+
+                        <p>
+                            Ask a question or pick a quick prompt below.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Quick AI Prompts -->
+                <div class="quick-prompts" aria-label="Quick Prompts">
+                    <button
+                        type="button"
+                        class="prompt-chip"
+                        data-prompt="Provide a clear, structured summary of this document."
+                    >
+                        Summarize Document
+                    </button>
+                    <button
+                        type="button"
+                        class="prompt-chip"
+                        data-prompt="List the key takeaways and main points from this document."
+                    >
+                        Key Takeaways
+                    </button>
+                    <button
+                        type="button"
+                        class="prompt-chip"
+                        data-prompt="Explain the contents of this document in simple, easy-to-understand language."
+                    >
+                        Explain Simply
+                    </button>
+                    <button
+                        type="button"
+                        class="prompt-chip"
+                        data-prompt="What are the important facts, numbers, or action items mentioned in this document?"
+                    >
+                        Important Facts
+                    </button>
+                </div>
+
+                {% if error %}
+
+                    <div class="form-error">
+                        {{ error }}
+                    </div>
+
+                {% endif %}
+
+
+                <form
+                    method="POST"
+                    action="{% url 'ask_question' %}"
+                    class="query-form"
+                    data-loading-form
+                >
+
+                    {% csrf_token %}
+
+                    <input
+                        type="hidden"
+                        name="document_id"
+                        value="{{ document.id }}"
+                    >
+
+                    <div>
+                        {{ query_form.query }}
+                    </div>
+
+                    {% if query_form.query.errors %}
+
+                        <div class="form-error">
+                            {{ query_form.query.errors }}
+                        </div>
+
+                    {% endif %}
+
+                    <div class="query-submit-row">
+                        <button
+                            type="submit"
+                            class="primary-btn"
+                            data-loading-text="Thinking..."
+                        >
+                            Ask AI
+                        </button>
+                        <span class="shortcut-hint">Tip: Press Ctrl + Enter to submit</span>
+                    </div>
+
+                </form>
+
+
+                {% if chat_messages %}
+
+                    <div class="conversation-toolbar">
+                        <span class="conversation-count">
+                            {{ chat_messages|length }} question{{ chat_messages|length|pluralize }}
+                        </span>
+                        <div class="conversation-actions">
+                            <a
+                                href="{% url 'export_chat' document.id %}"
+                                class="mini-btn"
+                            >
+                                Export (.md)
+                            </a>
+                            <form
+                                method="POST"
+                                action="{% url 'clear_chat' document.id %}"
+                            >
+                                {% csrf_token %}
+                                <button type="submit" class="mini-btn mini-btn-danger">
+                                    Clear Chat
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="conversation">
+
+                        {% for msg in chat_messages %}
+
+                            <div class="message user-message">
+
+                                <div class="message-label">
+                                    🐱 You (Tom)
+                                </div>
+
+                                <p>{{ msg.question }}</p>
+
+                            </div>
+
+                            <div class="message ai-message">
+
+                                <div class="message-header-row">
+                                    <div class="message-label">
+                                        🐭 Jerry AI
+                                    </div>
+                                    <button
+                                        type="button"
+                                        class="copy-btn"
+                                        data-copy-answer
+                                    >
+                                        Copy
+                                    </button>
+                                </div>
+
+                                <p class="ai-answer-text">{{ msg.answer }}</p>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <div class="ai-placeholder">
+
+                        <span>
+                            💬
+                        </span>
+
+                        <p>
+                            Ask a question to get an
+                            AI-generated response.
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- Upload Another -->
+
+            <div class="upload-another">
+
+                <a
+                    href="{% url 'home' %}?new=1"
+                    class="secondary-btn"
+                >
+                    Upload Another Document
+                </a>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
