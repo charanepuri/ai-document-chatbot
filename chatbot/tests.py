@@ -181,6 +181,15 @@ class ChatbotViewsTests(TestCase):
         self.assertContains(response, "AI%20Document%20Chatbot.png")
         self.assertContains(response, 'class="footer-logo"')
         self.assertContains(response, "Built by Epuri Charan Teja")
+        self.assertNotContains(response, "Live Demo")
+        self.assertContains(
+            response,
+            "https://github.com/charanepuri/ai-document-chatbot",
+        )
+        self.assertContains(
+            response,
+            "AI_Document_Chatbot_Documentation.pdf",
+        )
         self.assertContains(response, "https://github.com/charanepuri")
         self.assertContains(
             response,
