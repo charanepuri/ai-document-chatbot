@@ -2,6 +2,9 @@
 
 An AI-powered Django web application (styled with a **Tom & Jerry Cartoon Theme**) that lets you upload documents, extract their text locally, and ask strictly document-grounded questions using the **Google Gemini API**.
 
+- **Live Demo:** [https://ai-document-chatbot-c4he.onrender.com/](https://ai-document-chatbot-c4he.onrender.com/)
+- **Project Documentation:** [PDF](AI_Document_Chatbot_Documentation.pdf) | [Word (.docx)](AI_Document_Chatbot_Documentation.docx)
+
 ---
 
 ## Features
@@ -35,6 +38,7 @@ An AI-powered Django web application (styled with a **Tom & Jerry Cartoon Theme*
 - **Database:** SQLite (`db.sqlite3`)
 - **Frontend:** Django Templates, HTML5, CSS3 (Tom & Jerry Cartoon Theme), Vanilla JavaScript
 - **Configuration:** `python-dotenv`
+- **Deployment & Static Files:** `Gunicorn`, `WhiteNoise`
 
 ---
 
@@ -58,6 +62,7 @@ ai-document-chatbot/
 │   └── urls.py                     # Root URL configuration
 ├── static/
 │   ├── css/style.css               # Tom & Jerry cartoon theme styles
+│   ├── docs/AI_Document_Chatbot_Documentation.pdf
 │   ├── images/AI Document Chatbot.png
 │   └── js/app.js                   # Preview toggle, prompt chips, copy, shortcuts
 ├── templates/
@@ -65,6 +70,8 @@ ai-document-chatbot/
 │   └── chatbot/
 │       ├── home.html               # Upload & interactive document workspace
 │       └── about.html              # Project & developer information
+├── AI_Document_Chatbot_Documentation.docx
+├── AI_Document_Chatbot_Documentation.pdf
 ├── manage.py
 └── requirements.txt
 ```
@@ -171,3 +178,4 @@ python manage.py test -v 2
 - **LinkedIn:** [https://www.linkedin.com/in/charan-teja-972aa9231](https://www.linkedin.com/in/charan-teja-972aa9231)
 - **Django Portfolio:** [https://portfolio-site-django.onrender.com/](https://portfolio-site-django.onrender.com/)
 - **React Portfolio:** [https://charan-react-portfolio.vercel.app](https://charan-react-portfolio.vercel.app)
+- **Flask Portfolio:** [https://flask-developer-dashboard-portfolio.onrender.com/](https://flask-developer-dashboard-portfolio.onrender.com/)
